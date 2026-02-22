@@ -5,195 +5,140 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Echo - Early-stage investing</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #F5F5F7; /* Matches the light gray background */
-            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-
-        /* Typography Utilities */
-        .text-balance { text-wrap: balance; }
-        .text-pretty { text-wrap: pretty; }
         
-        /* Custom Font Weights/Sizes for pixel perfection */
-        .font-feature-settings { font-feature-settings: "ss01", "ss02"; }
-
-        /* Animation keyframes */
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-                filter: blur(4px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-                filter: blur(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
-
         @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
         }
 
-        /* Base animation classes */
         .animate-fade-in-up {
             opacity: 0;
-            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         .animate-fade-in {
             opacity: 0;
-            animation: fadeIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         .animate-scale-in {
             opacity: 0;
-            animation: scaleIn 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: scaleIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Staggered delays */
         .delay-0 { animation-delay: 0ms; }
         .delay-100 { animation-delay: 100ms; }
         .delay-200 { animation-delay: 200ms; }
         .delay-300 { animation-delay: 300ms; }
         .delay-400 { animation-delay: 400ms; }
-        .delay-500 { animation-delay: 500ms; }
-        .delay-700 { animation-delay: 700ms; }
+
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
 
         @media (prefers-reduced-motion: reduce) {
-            .animate-fade-in-up,
-            .animate-fade-in,
-            .animate-scale-in {
+            .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
                 animation: none;
                 opacity: 1;
                 transform: none;
-                filter: none;
             }
         }
     </style>
 </head>
-<body class="text-[#111111]">
+<body class="bg-[#f5f5f5] text-[#111111] min-h-screen flex flex-col selection:bg-black selection:text-white">
 
-    <!-- Navigation -->
-    <nav class="w-full px-6 py-6 md:py-8 animate-fade-in delay-0">
-        <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0">
-            
-            <!-- Logo Area -->
-            <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
-                <div class="flex items-center gap-3">
-                    <!-- Logo Icon (Vertical Bar) -->
-                    <div class="w-[5px] h-5 bg-black rounded-sm"></div>
-                    <span class="text-xl font-bold tracking-tight">ECHO</span>
-                </div>
-                
-                <!-- Tagline (Hidden on very small screens if needed, but kept for fidelity) -->
-                <span class="text-sm text-gray-500 font-normal ml-2 hidden sm:inline-block">Early-stage investing</span>
-                
-                <!-- Mobile Menu Icon Placeholder (Visual only) -->
-                <button class="md:hidden text-gray-900">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                </button>
-            </div>
-
-            <!-- Center Links -->
-            <div class="hidden md:flex items-center gap-8 text-[15px] font-normal text-gray-600">
-                <a href="#" class="hover:text-black transition-colors flex items-center gap-1">
-                    For investors
-                    <span class="text-xs relative -top-0.5">+</span>
-                </a>
-                <a href="#" class="hover:text-black transition-colors">For founders</a>
-            </div>
-
-            <!-- Right Auth -->
-            <div class="hidden md:flex items-center gap-6 text-[15px]">
-                <a href="#" class="text-gray-600 hover:text-black transition-colors">Log in</a>
-                <a href="#" class="bg-[#0A0A0A] text-white px-5 py-2.5 rounded-lg hover:bg-gray-800 transition-colors font-medium text-sm">Sign up</a>
-            </div>
+    <!-- Header -->
+    <header class="w-full px-6 md:px-12 py-8 flex items-center justify-between animate-fade-in delay-0 z-10 relative">
+        <!-- Left: Logo & Tagline -->
+        <div class="flex items-center gap-5">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-[6px] h-[20px] bg-[#111] group-hover:opacity-80 transition-opacity"></div>
+                <span class="font-semibold text-[18px] tracking-tight">ECHO</span>
+            </a>
+            <span class="text-[14px] text-[#777] hidden md:block font-light tracking-wide">Early-stage investing</span>
         </div>
-    </nav>
+
+        <!-- Center: Navigation -->
+        <nav class="hidden lg:flex items-center gap-12 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <a href="#" class="text-[14px] text-[#444] hover:text-black transition-colors flex items-center gap-1.5">
+                For investors <span class="text-[10px] font-light text-[#888]">+</span>
+            </a>
+            <a href="#" class="text-[14px] text-[#444] hover:text-black transition-colors">
+                For founders
+            </a>
+        </nav>
+
+        <!-- Right: Auth -->
+        <div class="flex items-center gap-8">
+            <a href="#" class="text-[14px] text-[#444] hover:text-black transition-colors hidden sm:block">Log in</a>
+            <a href="#" class="bg-[#0a0a0a] text-white text-[14px] px-6 py-2.5 rounded-[4px] font-medium hover:opacity-90 transition-all duration-200 active:scale-97">
+                Sign up
+            </a>
+        </div>
+    </header>
 
     <!-- Main Hero Content -->
-    <main class="max-w-[1400px] mx-auto px-6 pt-20 md:pt-32 lg:pt-40 pb-12">
+    <main class="flex-grow flex flex-col justify-center px-6 md:px-12 max-w-[1800px] mx-auto w-full pt-24 pb-16 lg:pt-32 lg:pb-24 z-10 relative">
         
-        <!-- Headline & Description Row -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-12 mb-24 md:mb-32">
-            
-            <!-- Main Headline -->
-            <div class="lg:col-span-8">
-                <h1 class="text-balance text-5xl md:text-6xl lg:text-[5.25rem] leading-[1.05] lg:leading-[0.95] tracking-tight font-normal text-[#111111] animate-fade-in-up delay-100">
-                    Early&mdash;stage investing for experienced crypto investors
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Headline -->
+            <div class="lg:col-span-8 animate-fade-in-up delay-100">
+                <h1 class="text-[3.5rem] sm:text-[5rem] lg:text-[7.5rem] leading-[0.95] tracking-[-0.04em] font-normal text-[#111]">
+                    Early—stage<br />investing for<br />experienced crypto<br />investors
                 </h1>
             </div>
 
-            <!-- Description Text -->
-            <div class="lg:col-span-4 flex items-center lg:items-end lg:pb-4">
-                <p class="text-pretty text-lg md:text-[1.15rem] leading-relaxed text-gray-500 max-w-md animate-fade-in-up delay-200">
+            <!-- Description -->
+            <div class="lg:col-start-9 lg:col-span-4 lg:pt-3 animate-fade-in-up delay-200">
+                <p class="text-[17px] lg:text-[20px] text-[#666] leading-[1.5] text-pretty font-light">
                     Join private funding rounds for new startups or token projects alongside professional investing communities.
                 </p>
             </div>
         </div>
 
-        <!-- Bottom Actions & Info Row -->
-        <div class="flex flex-col md:flex-row justify-between items-end w-full gap-8 md:gap-0 animate-fade-in-up delay-300">
+        <!-- Bottom Row: CTA & Block Info -->
+        <div class="mt-20 lg:mt-32 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 animate-fade-in-up delay-300">
             
             <!-- CTA Area -->
-            <div class="flex items-center gap-4 w-full md:w-auto">
-                <button class="bg-[#0A0A0A] text-white px-6 py-3.5 rounded-lg hover:bg-gray-800 transition-transform active:scale-95 font-medium text-[15px]">
+            <div class="flex items-center gap-6">
+                <a href="#" class="bg-[#0a0a0a] text-white text-[14px] px-8 py-3.5 rounded-[4px] font-medium hover:opacity-90 transition-all duration-200 active:scale-97">
                     Get started
-                </button>
-                <div class="text-xs text-gray-500 leading-tight">
-                    Available for<br>qualified investors only
+                </a>
+                <div class="text-[13px] leading-[1.4]">
+                    <span class="block text-[#888]">Available for</span>
+                    <span class="block text-[#333]">qualified investors only</span>
                 </div>
             </div>
 
             <!-- Block Info -->
-            <div class="text-xs md:text-sm text-gray-500 font-mono tracking-wide w-full md:w-auto text-left md:text-right">
-                EST BLOCK 18921579
+            <div class="text-[12px] tracking-widest text-[#888] uppercase">
+                EST <span class="text-[#111]">BLOCK 18921579</span>
             </div>
         </div>
 
     </main>
 
-    <!-- Hero Image Section -->
-    <!-- Using a placeholder that mimics the green gradient/abstract look -->
-    <div class="w-full h-[300px] md:h-[450px] lg:h-[550px] overflow-hidden relative animate-scale-in delay-400">
-        <!-- 
-           NOTE: Using placehold.co as requested. 
-           I've selected a teal/green color to match the vibe of the screenshot.
-           The text is kept minimal to simulate the abstract nature.
-        -->
+    <!-- Bottom Image Bleed -->
+    <div class="w-full h-[35vh] min-h-[350px] relative overflow-hidden animate-scale-in delay-400 mt-auto">
         <img 
-            src="https://placehold.co/1920x800/4a8c7c/4a8c7c?text=+" 
-            alt="Abstract Hero Background" 
+            src="https://placehold.co/2880x1000/428f7a/ffffff?text=+" 
+            alt="Abstract background" 
             class="w-full h-full object-cover object-top"
-        >
-        
-        <!-- Overlay to mimic the fade/gradient effect at the top of the image if needed, 
-             though the design shows a clean cut. Adding a subtle gradient overlay for polish. -->
-        <div class="absolute inset-0 bg-gradient-to-b from-[#F5F5F7] via-transparent to-transparent h-24 pointer-events-none"></div>
-        
-        <!-- Decorative curve simulation (CSS border-radius trick) -->
-        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-             <div class="w-[150%] h-[1000px] border-t border-white/30 rounded-[50%] absolute -top-[850px] -left-[25%]"></div>
-        </div>
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#f5f5f5] to-transparent h-12 opacity-80"></div>
     </div>
 
 </body>
